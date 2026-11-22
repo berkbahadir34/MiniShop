@@ -1,6 +1,5 @@
-﻿using Microsoft.EntityFrameworkCore;
-
-namespace MiniShop.Api.Models;
+﻿
+namespace MiniShop.Domain.Entities;
 
 public class Order
 {
@@ -12,10 +11,8 @@ public class Order
 
     public int Quantity { get; set; }
 
-    [Precision(18, 2)]
     public decimal UnitPrice { get; set; }
 
-    [Precision(18, 2)]
     public decimal TotalPrice { get; set; }
 
     public DateTime CreatedAt { get; set; }

@@ -1,7 +1,7 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using MiniShop.Api.Dtos;
-using MiniShop.Api.Models;
+using MiniShop.Domain.Entities;
 using MiniShop.Api.Services;
 
 namespace MiniShop.Api.Controllers

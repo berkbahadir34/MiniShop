@@ -1,4 +1,4 @@
-﻿using MiniShop.Api.Models;
+﻿using MiniShop.Domain.Entities;
 
 namespace MiniShop.Api.Services;
 

@@ -2,7 +2,7 @@
 using MiniShop.Api.Data;
 using MiniShop.Api.Dtos;
 using MiniShop.Api.Exceptions;
-using MiniShop.Api.Models;
+using MiniShop.Domain.Entities;
 
 namespace MiniShop.Api.Services;
 

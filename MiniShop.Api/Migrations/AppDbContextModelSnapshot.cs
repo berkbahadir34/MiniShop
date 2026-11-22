@@ -56,7 +56,7 @@ namespace MiniShop.Api.Migrations
 
                     b.HasIndex("ProductId");
 
-                    b.ToTable("Orders");
+                    b.ToTable("Orders", (string)null);
                 });
 
             modelBuilder.Entity("MiniShop.Api.Models.Product", b =>
@@ -87,7 +87,7 @@ namespace MiniShop.Api.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Products");
+                    b.ToTable("Products", (string)null);
 
                     b.HasData(
                         new
