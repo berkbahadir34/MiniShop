@@ -1,6 +1,6 @@
 ﻿using MiniShop.Domain.Entities;
 
-namespace MiniShop.Api.Services;
+namespace MiniShop.Application.Interfaces;
 
 public interface IProductService
 {

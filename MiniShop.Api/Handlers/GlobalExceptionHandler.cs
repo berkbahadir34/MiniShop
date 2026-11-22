@@ -1,7 +1,8 @@
 ﻿using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using MiniShop.Api.Exceptions;
+using MiniShop.Application.Exceptions;
+using MiniShop.Domain.Exceptions;
 
 namespace MiniShop.Api.Handlers;
 

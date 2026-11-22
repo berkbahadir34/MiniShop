@@ -1,4 +1,4 @@
-﻿namespace MiniShop.Api.Dtos;
+﻿namespace MiniShop.Application.Dtos;
 
 public record OrderListItemResponse(
     Guid Id,

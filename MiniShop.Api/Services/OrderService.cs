@@ -1,8 +1,8 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using MiniShop.Infrastructure.Data;
-using MiniShop.Api.Dtos;
-using MiniShop.Api.Exceptions;
+using MiniShop.Application.Dtos;
 using MiniShop.Domain.Entities;
+using MiniShop.Application.Exceptions;
 
 namespace MiniShop.Api.Services;
 

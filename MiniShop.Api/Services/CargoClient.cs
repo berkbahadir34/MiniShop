@@ -1,4 +1,4 @@
-﻿using MiniShop.Api.Dtos;
+﻿using MiniShop.Application.Dtos;
 
 namespace MiniShop.Api.Services;
 

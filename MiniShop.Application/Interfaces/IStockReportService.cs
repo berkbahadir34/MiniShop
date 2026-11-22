@@ -1,4 +1,4 @@
-﻿namespace MiniShop.Api.Services;
+﻿namespace MiniShop.Application.Interfaces;
 
 public interface IStockReportService
 {

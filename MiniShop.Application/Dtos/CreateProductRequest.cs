@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace MiniShop.Api.Dtos
+namespace MiniShop.Application.Dtos
 {
     public record CreateProductRequest(
     [Required(ErrorMessage = "Ürün adı zorunludur."), StringLength(100, ErrorMessage = "Ürün adı en fazla 100 karakter olabilir.")] string Name,

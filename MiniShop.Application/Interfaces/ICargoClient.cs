@@ -1,6 +1,6 @@
-﻿using MiniShop.Api.Dtos;
+﻿using MiniShop.Application.Dtos;
 
-namespace MiniShop.Api.Services;
+namespace MiniShop.Application.Interfaces;
 
 public interface ICargoClient
 {

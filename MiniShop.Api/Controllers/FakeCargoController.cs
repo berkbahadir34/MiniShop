@@ -1,6 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Options;
-using MiniShop.Api.Dtos;
+using MiniShop.Application.Dtos;
 using MiniShop.Api.Options;
 
 namespace MiniShop.Api.Controllers;
