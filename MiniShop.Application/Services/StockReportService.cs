@@ -1,7 +1,10 @@
 ﻿using Microsoft.Extensions.Options;
-using MiniShop.Api.Options;
+using MiniShop.Application.Options;
+using MiniShop.Application.Interfaces;
+using Microsoft.Extensions.Logging;
 
-namespace MiniShop.Api.Services;
+
+namespace MiniShop.Application.Services;
 
 public class StockReportService(IProductService productService,
                                 ILogger<StockReportService> logger,
