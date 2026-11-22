@@ -1,4 +1,4 @@
-﻿namespace MiniShop.Api.Options;
+﻿namespace MiniShop.Infrastructure.Options;
 
 public class JwtSettings
 {

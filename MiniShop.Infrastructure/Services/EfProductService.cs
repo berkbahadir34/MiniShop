@@ -3,8 +3,9 @@ using MiniShop.Infrastructure.Data;
 using MiniShop.Domain.Entities;
 using MiniShop.Application.Exceptions;
 using MiniShop.Domain.Exceptions;
+using MiniShop.Application.Interfaces;
 
-namespace MiniShop.Api.Services;
+namespace MiniShop.Infrastructure.Services;
 
 public class EfProductService : IProductService
 {

@@ -1,6 +1,8 @@
-﻿using MiniShop.Application.Dtos;
+﻿using System.Net.Http.Json;
+using MiniShop.Application.Dtos;
+using MiniShop.Application.Interfaces;
 
-namespace MiniShop.Api.Services;
+namespace MiniShop.Infrastructure.Services;
 
 public class CargoClient(HttpClient httpClient) : ICargoClient
 {

@@ -4,9 +4,10 @@ using System.Text;
 using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
 using MiniShop.Application.Dtos;
-using MiniShop.Api.Options;
+using MiniShop.Infrastructure.Options;
+using MiniShop.Application.Interfaces;
 
-namespace MiniShop.Api.Services;
+namespace MiniShop.Infrastructure.Services;
 
 public class TokenService(IOptions<JwtSettings> options) : ITokenService
 {
