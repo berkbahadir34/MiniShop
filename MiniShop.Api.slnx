@@ -1,3 +1,6 @@
 <Solution>
   <Project Path="MiniShop.Api/MiniShop.Api.csproj" />
+  <Project Path="MiniShop.Application/MiniShop.Application.csproj" />
+  <Project Path="MiniShop.Domain/MiniShop.Domain.csproj" />
+  <Project Path="MiniShop.Infrastructure/MiniShop.Infrastructure.csproj" />
 </Solution>
