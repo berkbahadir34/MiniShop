@@ -5,7 +5,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 
 #pragma warning disable CA1814 // Prefer jagged arrays over multidimensional
 
-namespace MiniShop.Api.Migrations
+namespace MiniShop.Infrastructure.Migrations
 {
     /// <inheritdoc />
     public partial class SeedProducts : Migration

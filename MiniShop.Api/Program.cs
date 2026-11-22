@@ -4,7 +4,7 @@ using Microsoft.Extensions.Http.Resilience;
 using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
-using MiniShop.Api.Data;
+using MiniShop.Infrastructure.Data;
 using MiniShop.Api.Handlers;
 using MiniShop.Api.Middlewares;
 using MiniShop.Api.Options;

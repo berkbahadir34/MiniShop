@@ -5,15 +5,15 @@ using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Metadata;
 using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
-using MiniShop.Api.Data;
+using MiniShop.Infrastructure.Data;
 
 #nullable disable
 
-namespace MiniShop.Api.Migrations
+namespace MiniShop.Infrastructure.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20261120153303_AddProductRowVersion")]
-    partial class AddProductRowVersion
+    [Migration("20261120163912_MakeCreatedAtIndexCovering")]
+    partial class MakeCreatedAtIndexCovering
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -52,6 +52,10 @@ namespace MiniShop.Api.Migrations
                         .HasColumnType("decimal(18,2)");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("CreatedAt");
+
+                    SqlServerIndexBuilderExtensions.IncludeProperties(b.HasIndex("CreatedAt"), new[] { "ProductId", "TotalPrice" });
 
                     b.HasIndex("ProductId");
 

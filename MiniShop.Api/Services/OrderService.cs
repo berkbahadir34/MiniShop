@@ -1,5 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using MiniShop.Api.Data;
+using MiniShop.Infrastructure.Data;
 using MiniShop.Api.Dtos;
 using MiniShop.Api.Exceptions;
 using MiniShop.Domain.Entities;

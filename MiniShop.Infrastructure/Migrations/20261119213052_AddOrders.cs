@@ -3,7 +3,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable
 
-namespace MiniShop.Api.Migrations
+namespace MiniShop.Infrastructure.Migrations
 {
     /// <inheritdoc />
     public partial class AddOrders : Migration

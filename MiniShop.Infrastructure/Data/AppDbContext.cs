@@ -1,7 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using MiniShop.Domain.Entities;
 
-namespace MiniShop.Api.Data;
+namespace MiniShop.Infrastructure.Data;
 
 public class AppDbContext : DbContext
 {
