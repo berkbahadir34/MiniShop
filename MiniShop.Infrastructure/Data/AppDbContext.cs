@@ -16,9 +16,9 @@ public class AppDbContext : DbContext
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.Entity<Product>().HasData(
-            new Product { Id = Guid.Parse("11111111-1111-1111-1111-111111111111"), Name = "Klavye", Price = 750m, Stock = 20, Color = "Siyah" },
-            new Product { Id = Guid.Parse("22222222-2222-2222-2222-222222222222"), Name = "Fare", Price = 350m, Stock = 50, Color = "Beyaz" },
-            new Product { Id = Guid.Parse("33333333-3333-3333-3333-333333333333"), Name = "Monitör", Price = 5000m, Stock = 8, Color = null }
+            new  { Id = Guid.Parse("11111111-1111-1111-1111-111111111111"), Name = "Klavye", Price = 750m, Stock = 20, Color = "Siyah" },
+            new  { Id = Guid.Parse("22222222-2222-2222-2222-222222222222"), Name = "Fare", Price = 350m, Stock = 50, Color = "Beyaz" },
+            new  { Id = Guid.Parse("33333333-3333-3333-3333-333333333333"), Name = "Monitör", Price = 5000m, Stock = 8, Color = (string?)null }
         );
         modelBuilder.Entity<Product>()
     .Property(p => p.Price)

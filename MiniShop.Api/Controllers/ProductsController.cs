@@ -31,13 +31,8 @@ namespace MiniShop.Api.Controllers
         [HttpPost]
         public async Task<ActionResult<Product>> AddProduct(CreateProductRequest productRequest)
         {
-            var product = new Product
-            {
-                Name = productRequest.Name,
-                Price = productRequest.Price,
-                Stock = productRequest.Stock,
-                Color = productRequest.Color
-            };
+            var product = new Product(productRequest.Name, productRequest.Price, productRequest.Stock, productRequest.Color);
+           
             var createdProduct = await productService.AddAsync(product);
 
             return CreatedAtAction(nameof(GetById), new { id = createdProduct.Id }, createdProduct);

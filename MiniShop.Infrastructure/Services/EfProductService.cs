@@ -2,7 +2,6 @@
 using MiniShop.Infrastructure.Data;
 using MiniShop.Domain.Entities;
 using MiniShop.Application.Exceptions;
-using MiniShop.Domain.Exceptions;
 using MiniShop.Application.Interfaces;
 
 namespace MiniShop.Infrastructure.Services;
@@ -39,11 +38,7 @@ public class EfProductService : IProductService
         if (product is null)
             throw new NotFoundException($"{productId} Id'li ürün bulunamadı.");
 
-        if (product.Stock < quantity)
-            throw new InsufficientStockException($"'{product.Name}' için yeterli stok yok. Kalan: {product.Stock}, istenen: {quantity}");
-
-  
-        product.Stock -= quantity;
+        product.DecreaseStock(quantity);
 
         await _db.SaveChangesAsync();
     }
