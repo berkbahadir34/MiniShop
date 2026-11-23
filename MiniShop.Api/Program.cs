@@ -49,6 +49,8 @@ builder.Services.AddSwaggerGen(c =>
 builder.Services.AddScoped<IProductService, EfProductService>();
 builder.Services.AddScoped<IStockReportService, StockReportService>();
 builder.Services.AddScoped<IOrderService, OrderService>();
+builder.Services.AddScoped<IOrderRepository, OrderRepository>();
+builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
 builder.Services.AddHostedService<LowStockWorker>();
 builder.Services.Configure<StockSettings>(builder.Configuration.GetSection("StockSettings"));
 builder.Services.Configure<JwtSettings>(builder.Configuration.GetSection("JwtSettings"));
