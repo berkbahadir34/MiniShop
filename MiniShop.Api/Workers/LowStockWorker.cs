@@ -1,6 +1,4 @@
 ﻿using Microsoft.Extensions.Options;
-using MiniShop.Api.Options;
-using MiniShop.Api.Services;
 
 namespace MiniShop.Api.Workers;
 

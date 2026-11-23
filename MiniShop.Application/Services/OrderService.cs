@@ -2,8 +2,10 @@
 using MiniShop.Application.Dtos;
 using MiniShop.Domain.Entities;
 using MiniShop.Application.Exceptions;
+using MiniShop.Application.Interfaces;
+using Microsoft.Extensions.Logging;
 
-namespace MiniShop.Api.Services;
+namespace MiniShop.Application.Services;
 
 public class OrderService(IProductService productService,
                           ICargoClient cargoClient,

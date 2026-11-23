@@ -2,7 +2,6 @@
 using Microsoft.AspNetCore.Mvc;
 using MiniShop.Application.Dtos;
 using MiniShop.Domain.Entities;
-using MiniShop.Api.Services;
 
 namespace MiniShop.Api.Controllers
 {

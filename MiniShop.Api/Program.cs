@@ -8,7 +8,6 @@ using MiniShop.Infrastructure.Data;
 using MiniShop.Api.Handlers;
 using MiniShop.Api.Middlewares;
 using MiniShop.Api.Options;
-using MiniShop.Api.Services;
 using MiniShop.Api.Workers;
 using Polly;
 using System.Text;
