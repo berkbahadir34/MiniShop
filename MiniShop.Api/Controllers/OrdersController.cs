@@ -1,6 +1,8 @@
-﻿using Microsoft.AspNetCore.Authorization;
+﻿using MediatR;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using MiniShop.Application.Dtos;
+using MiniShop.Application.Features.Orders.Commands.CreateOrder;
 using MiniShop.Domain.Entities;
 
 namespace MiniShop.Api.Controllers
@@ -8,13 +10,13 @@ namespace MiniShop.Api.Controllers
     [Authorize]
     [ApiController]
     [Route("api/[controller]")]
-    public class OrdersController(IOrderService orderService) : ControllerBase
+    public class OrdersController(IOrderService orderService, IMediator mediator) : ControllerBase
     {
 
         [HttpPost]
         public async Task<ActionResult<Order>> Create(CreateOrderRequest request, CancellationToken ct)
         {
-            var order = await orderService.CreateAsync(request, ct);
+            var order = await mediator.Send(new CreateOrderCommand(request.ProductId, request.Quantity), ct);
             return Created($"/api/orders/{order.Id}", order);
         }
 

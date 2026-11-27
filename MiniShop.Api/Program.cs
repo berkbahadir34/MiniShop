@@ -59,6 +59,8 @@ builder.Services.AddDbContext<AppDbContext>(options =>
 builder.Services.Configure<FakeCargoSettings>(builder.Configuration.GetSection("FakeCargoSettings"));
 builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
 builder.Services.AddProblemDetails();
+builder.Services.AddMediatR(cfg =>
+    cfg.RegisterServicesFromAssembly(typeof(OrderService).Assembly));
 builder.Services.AddHttpClient<ICargoClient, CargoClient>((sp, client) =>
 {
     var settings = sp.GetRequiredService<IOptions<CargoSettings>>().Value;
