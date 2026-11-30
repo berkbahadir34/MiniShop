@@ -11,6 +11,7 @@ using MiniShop.Api.Options;
 using MiniShop.Api.Workers;
 using Polly;
 using System.Text;
+using MiniShop.Application.Features.Orders.Commands.CreateOrder;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -47,7 +48,6 @@ builder.Services.AddSwaggerGen(c =>
 //builder.Services.AddSingleton<IProductService, InMemoryProductService>();
 builder.Services.AddScoped<IProductService, EfProductService>();
 builder.Services.AddScoped<IStockReportService, StockReportService>();
-builder.Services.AddScoped<IOrderService, OrderService>();
 builder.Services.AddScoped<IOrderRepository, OrderRepository>();
 builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
 builder.Services.AddHostedService<LowStockWorker>();
@@ -60,7 +60,7 @@ builder.Services.Configure<FakeCargoSettings>(builder.Configuration.GetSection("
 builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
 builder.Services.AddProblemDetails();
 builder.Services.AddMediatR(cfg =>
-    cfg.RegisterServicesFromAssembly(typeof(OrderService).Assembly));
+    cfg.RegisterServicesFromAssembly(typeof(CreateOrderCommand).Assembly));
 builder.Services.AddHttpClient<ICargoClient, CargoClient>((sp, client) =>
 {
     var settings = sp.GetRequiredService<IOptions<CargoSettings>>().Value;
