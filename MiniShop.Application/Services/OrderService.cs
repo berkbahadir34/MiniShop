@@ -38,7 +38,7 @@ public class OrderService(IProductService productService,
             await uow.SaveChangesAsync(ct);
             await uow.CommitAsync(ct);
         }
-        catch 
+        catch
         {
             await uow.RollbackAsync(ct);
             throw;
@@ -56,15 +56,15 @@ public class OrderService(IProductService productService,
         }
         catch (Exception ex)
         {
-             logger.LogWarning(ex, "Kargo bildirilemedi. Sipariş: {OrderId}", order.Id);
+            logger.LogWarning(ex, "Kargo bildirilemedi. Sipariş: {OrderId}", order.Id);
         }
 
-  
+
         return order;
     }
 
     public async Task<IReadOnlyList<OrderListItemResponse>> GetAllAsync(CancellationToken ct)
     {
-        return await orders.GetAllAsync(ct);
+        return await orders.GetAllAsync(1, 20, ct);
     }
 }

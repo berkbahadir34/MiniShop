@@ -1,8 +1,9 @@
-﻿using MiniShop.Application.Dtos;
+﻿using Microsoft.EntityFrameworkCore;
+using MiniShop.Application.Dtos;
 using MiniShop.Application.Interfaces;
 using MiniShop.Domain.Entities;
 using MiniShop.Infrastructure.Data;
-using Microsoft.EntityFrameworkCore;
+
 
 
 namespace MiniShop.Infrastructure.Repositories;
@@ -14,9 +15,13 @@ public class OrderRepository(AppDbContext db) : IOrderRepository
         db.Orders.Add(order);
     }
 
-    public async Task<IReadOnlyList<OrderListItemResponse>> GetAllAsync(CancellationToken ct = default)
+    public async Task<IReadOnlyList<OrderListItemResponse>> GetAllAsync(int page, int pageSize, CancellationToken ct = default)
     {
-        return await db.Orders.AsNoTracking().OrderByDescending(o => o.CreatedAt).Select(o => new OrderListItemResponse(
+        return await db.Orders.AsNoTracking().OrderByDescending(o => o.CreatedAt)
+            .ThenByDescending(o => o.Id)
+            .Skip((page - 1) * pageSize)
+            .Take(pageSize)
+            .Select(o => new OrderListItemResponse(
            o.Id,
            o.Product.Name,
            o.Quantity,

@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using MiniShop.Application.Dtos;
 using MiniShop.Application.Features.Orders.Commands.CreateOrder;
+using MiniShop.Application.Features.Orders.Queries.GetOrders;
 using MiniShop.Domain.Entities;
 
 namespace MiniShop.Api.Controllers
@@ -10,7 +11,7 @@ namespace MiniShop.Api.Controllers
     [Authorize]
     [ApiController]
     [Route("api/[controller]")]
-    public class OrdersController(IOrderService orderService, IMediator mediator) : ControllerBase
+    public class OrdersController(IMediator mediator) : ControllerBase
     {
 
         [HttpPost]
@@ -21,9 +22,9 @@ namespace MiniShop.Api.Controllers
         }
 
         [HttpGet]
-        public async Task<IActionResult> GetAll(CancellationToken ct)
+        public async Task<IActionResult> GetAll([FromQuery] int page = 1, [FromQuery] int pageSize = 20, CancellationToken ct = default)
         {
-            var orders = await orderService.GetAllAsync(ct);
+            var orders = await mediator.Send(new GetOrdersQuery(page, pageSize),ct);
             return Ok(orders);
         }
     }
