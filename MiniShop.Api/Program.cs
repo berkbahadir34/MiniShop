@@ -65,6 +65,7 @@ builder.Services.AddValidatorsFromAssembly(typeof(CreateOrderCommand).Assembly);
 builder.Services.AddMediatR(cfg =>
 {
     cfg.RegisterServicesFromAssembly(typeof(CreateOrderCommand).Assembly);
+    cfg.AddOpenBehavior(typeof(LoggingBehavior<,>));
     cfg.AddOpenBehavior(typeof(ValidationBehavior<,>));
 });
 builder.Services.AddHttpClient<ICargoClient, CargoClient>((sp, client) =>
