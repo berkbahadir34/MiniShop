@@ -1,17 +1,19 @@
+using FluentValidation;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Http.Resilience;
 using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
-using MiniShop.Infrastructure.Data;
 using MiniShop.Api.Handlers;
 using MiniShop.Api.Middlewares;
 using MiniShop.Api.Options;
 using MiniShop.Api.Workers;
+using MiniShop.Application.Behaviors;
+using MiniShop.Application.Features.Orders.Commands.CreateOrder;
+using MiniShop.Infrastructure.Data;
 using Polly;
 using System.Text;
-using MiniShop.Application.Features.Orders.Commands.CreateOrder;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -59,8 +61,12 @@ builder.Services.AddDbContext<AppDbContext>(options =>
 builder.Services.Configure<FakeCargoSettings>(builder.Configuration.GetSection("FakeCargoSettings"));
 builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
 builder.Services.AddProblemDetails();
+builder.Services.AddValidatorsFromAssembly(typeof(CreateOrderCommand).Assembly);
 builder.Services.AddMediatR(cfg =>
-    cfg.RegisterServicesFromAssembly(typeof(CreateOrderCommand).Assembly));
+{
+    cfg.RegisterServicesFromAssembly(typeof(CreateOrderCommand).Assembly);
+    cfg.AddOpenBehavior(typeof(ValidationBehavior<,>));
+});
 builder.Services.AddHttpClient<ICargoClient, CargoClient>((sp, client) =>
 {
     var settings = sp.GetRequiredService<IOptions<CargoSettings>>().Value;

@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Diagnostics;
+﻿using FluentValidation;
+using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using MiniShop.Application.Exceptions;
@@ -17,6 +18,7 @@ public class GlobalExceptionHandler(ILogger<GlobalExceptionHandler> logger) : IE
             NotFoundException => (404, "Kayıt bulunamadı."),
             InsufficientStockException => (409, "Yeterli Stok Yok"),
             DbUpdateConcurrencyException => (409, "Ürün bu sırada başka bir işlemle güncellendi. Lütfen tekrar deneyin."),
+            ValidationException => (400, "Doğrulama hatası."),
             _ => (500, "Beklenmeyen bir hata oluştu.")
         };
 
@@ -28,14 +30,25 @@ public class GlobalExceptionHandler(ILogger<GlobalExceptionHandler> logger) : IE
 
         // ③ ProblemDetails oluşturup cevaba yaz
         context.Response.StatusCode = statusCode;
-        await context.Response.WriteAsJsonAsync(new ProblemDetails
+        var problem = new ProblemDetails
         {
             Status = statusCode,
             Title = title,
-            Detail =  statusCode == 500 ? null : exception.Message /* ✍️ BOŞLUK 2: 500 ise null, değilse exception.Message */,
+            Detail = statusCode == 500 ? null : exception.Message,
             Extensions = { ["traceId"] = context.TraceIdentifier }
-        }, cancellationToken);
+        };
 
+        if (exception is ValidationException vex)
+        {
+            problem.Detail = null;   // o çirkin metne artık gerek yok
+            problem.Extensions["errors"] = vex.Errors
+                .GroupBy(e => e.PropertyName)
+                .ToDictionary(
+                    g => g.Key,
+                    g => g.Select(e => e.ErrorMessage).ToArray());
+        }
+
+        await context.Response.WriteAsJsonAsync(problem, cancellationToken);
         // ④ "Bu hatayı ben hallettim"
         return true;
     }
