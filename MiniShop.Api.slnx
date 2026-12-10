@@ -3,4 +3,5 @@
   <Project Path="MiniShop.Application/MiniShop.Application.csproj" />
   <Project Path="MiniShop.Domain/MiniShop.Domain.csproj" />
   <Project Path="MiniShop.Infrastructure/MiniShop.Infrastructure.csproj" />
+  <Project Path="MiniShop.UnitTests/MiniShop.UnitTests.csproj" Id="78a29af7-7160-4d4c-887e-2374e8bafc87" />
 </Solution>
